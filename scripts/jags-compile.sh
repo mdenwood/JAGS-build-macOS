@@ -151,6 +151,12 @@ elif [[ "$VERSION" == "5.0.2" ]]; then
     echo "Invalid SHA256 checksum for JAGS version $VERSION" >&2
     exit $EX_USAGE
   fi
+elif [[ "$VERSION" == "5.0.3" ]]; then
+  if [[ ! $(shasum -a 256 "sources/JAGS-$VERSION.tar.gz" | awk '{print $1}') ==  
+        "008af6ef47bc0e4407fc038f25f77dcb8c2fc561f93cd566f0a7411eab5f00a2" ]]; then
+    echo "Invalid SHA256 checksum for JAGS version $VERSION" >&2
+    exit $EX_USAGE
+  fi
 else
   for ff in $(ls "sources"); do
     echo "$ff: $(shasum -a 256 "sources/$ff" | awk '{print $1}')"
